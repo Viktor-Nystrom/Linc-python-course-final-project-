@@ -1,1 +1,7 @@
 # Linc-python-course-final-project-
+
+Strategin är en marknadsneutral Cross-Sectional Momentum-strategi (CSMOM). Den tar långa positioner i de tillgångar som har gått relativt starkast och korta positioner i de som har gått relativt svagast. Först skattas varje tillgångs dagliga dollar-volatilitet som standardavvikelsen av dagliga prisförändringar över de senaste 60 handelsdagarna (med krav på minst 20 observationer). Därefter beräknas ett riskjusterat momentum över tre standardhorisonter på 60, 120 och 200 handelsdagar genom att dela varje horisonts log-avkastning med dess volatilitet uppskalad med roten ur fönsterlängden, och ta medelvärdet av de tre horisonterna. Det genomsnittliga momentumvärdet jämförs sedan tvärs över alla  tillgångar genom att standardisera varje tillgång mot dagens medelvärde och spridning, och tryckas ihop med funktionen tanh så att signalen hamnar mellan minus ett och ett och enskilda extremutslag inte tar över. Signalen jämnas ut med ett exponentiellt glidande medelvärde över 10 dagar (EMA). 
+
+Strategin testades på träningsdatan och fick då en justerad sharpe_artio på 0.506. När startegin testades på valideringsdatan justerad sharpe_artio på 0.455. 
+
+Strategin fungerar dåligt i perioder av snabba trendvändningar mellan vinnare och förlorare, så kallade momentum crashes, där de relativt långsamma 60-, 120- och 200-dagarsfönstren samt den 10-dagarsutjämnade signalen kommer ligga fel. 
