@@ -35,7 +35,7 @@ def my_strategy(prices: pl.DataFrame) -> pl.DataFrame:
     log_p = px.select(pl.all().log())
     log_r = log_p.select(pl.all().diff())
 
-    # 1. Daglig dollar-volatilitet per enhet (matchar evaluation.py)
+    # 1. Daglig dollar-volatilitet per enhet
     dollar_vol = px.select(
         pl.all().diff().rolling_std(vol_window, min_samples=20).clip(lower_bound=1e-8)
     )
@@ -55,7 +55,7 @@ def my_strategy(prices: pl.DataFrame) -> pl.DataFrame:
         raw_mom = raw_mom + df
     raw_mom = raw_mom / len(lookbacks)
 
-    # 3. Cross-sectional z-score: jämför alla 15 tillgångar varje dag
+    # 3. jämför alla 15 tillågnars Z score 
     sig_cs = (
         raw_mom
         .with_columns(pl.mean_horizontal(pl.all()).alias("_mean"))
@@ -68,7 +68,7 @@ def my_strategy(prices: pl.DataFrame) -> pl.DataFrame:
         .select([((pl.col(a) - pl.col("_mean")) / pl.col("_std")).tanh().alias(a) for a in assets])
     )
 
-    # 4. Mjuka upp signalen med Polars inbyggda EMA (minskar omsättning och slippage)
+    # 4. Mjuka upp signalen med Polars inbyggda EMA
     smooth_sig = sig_cs.select(pl.all().ewm_mean(span=smooth_span))
 
     # 5. Skala till antal enheter (signal / dollar-vol) och fyll uppstartsdagar med 0
