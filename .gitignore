@@ -1,0 +1,4 @@
+train.csv
+open_validation.csv
+__pycache__/
+*.pyc
